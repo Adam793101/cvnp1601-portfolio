@@ -1,0 +1,43 @@
+=== CVNP1601-W01 Evidence Report ===
+Generated : 2026-12-14 12:04:17
+Host      : cvnp1601-lab
+Week      : 01
+Folder    : /home/adam793m21/cvnp1601-portfolio/week01-shell
+
+[SHELL & USER CONTEXT]
+  user  : adam793m21
+  id    : uid=1000(adam793m21) gid=1000(adam793m21) groups=1000(adam793m21),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),101(lxd)
+  shell : /bin/bash
+  pwd   : /home/adam793m21/cvnp1601-portfolio/week01-shell
+
+[FILESYSTEM ORIENTATION — key FHS directories]
+  drwxr-xr-x 108 root root 4096 Dec 13 12:08 /etc
+  drwxrwxr-x 10 root syslog 4096 Dec 14 05:29 /var/log
+  drwxr-xr-x 3 root root 4096 Dec 11 08:42 /home
+  drwxr-xr-x 2 root root 36864 Dec 11 08:46 /usr/bin
+  drwxrwxrwt 15 root root 4096 Dec 14 09:55 /tmp
+
+[LOG DIRECTORY SAMPLE — /var/log (first 10 entries)]
+  total 2.7M
+  -rw-r--r--  1 root      root             36K Dec 11 08:47 alternatives.log
+  -rw-r-----  1 root      adm                0 Dec 11 08:50 apport.log
+  drwxr-xr-x  2 root      root            4.0K Dec 13 12:08 apt
+  -rw-r-----  1 syslog    adm              31K Dec 14 12:04 auth.log
+  -rw-r--r--  1 root      root             60K Feb 10  2026 bootstrap.log
+  -rw-rw----  1 root      utmp               0 Feb 10  2026 btmp
+  -rw-r-----  1 syslog    adm              72K Dec 11 08:50 cloud-init.log
+  -rw-r-----  1 root      adm             4.3K Dec 11 08:50 cloud-init-output.log
+  drwxr-xr-x  2 root      root            4.0K Jan 19  2026 dist-upgrade
+
+[REQUIRED FILES]
+  README.md : FOUND (445 bytes)
+  week1-cheatsheet.txt : FOUND (1879 bytes)
+  errors.txt : FOUND (2820 bytes)
+  tech-lead-note.md : FOUND (754 bytes)
+  troubleshooting-narrative.md : FOUND (1028 bytes)
+  week1-diagnosis.md : FOUND (673 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week01-shell/.

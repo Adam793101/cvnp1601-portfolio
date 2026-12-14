@@ -1,0 +1,21 @@
+2026-12-11T08:50:07.575464+00:00 cvnp1601-lab multipathd[520]: uevent trigger error
+2026-12-11T08:50:07.599513+00:00 cvnp1601-lab systemd[1]: apport-autoreport.path - Process error reports when automatic reporting is enabled (file watch) was skipped because of an unmet condition check (ConditionPathExists=/var/lib/apport/autoreport).
+2026-12-11T08:50:07.599559+00:00 cvnp1601-lab systemd[1]: apport-autoreport.timer - Process error reports when automatic reporting is enabled (timer based) was skipped because of an unmet condition check (ConditionPathExists=/var/lib/apport/autoreport).
+2026-12-11T08:50:07.626745+00:00 cvnp1601-lab kernel: RAS: Correctable Errors collector initialized.
+2026-12-11T08:50:08.273011+00:00 cvnp1601-lab snapd[1054]: helpers.go:190: error trying to compare the snap system key: system-key missing on disk
+2026-12-11T08:50:08.724915+00:00 cvnp1601-lab multipathd[520]: uevent trigger error
+2026-12-11T08:50:18.708585+00:00 cvnp1601-lab multipathd[520]: uevent trigger error
+2026-12-11T08:50:28.711597+00:00 cvnp1601-lab multipathd[520]: uevent trigger error
+2026-12-13T11:56:25.756690+00:00 cvnp1601-lab kernel: RAS: Correctable Errors collector initialized.
+2026-12-13T11:56:25.763987+00:00 cvnp1601-lab multipathd[516]: uevent trigger error
+2026-12-13T11:56:25.764794+00:00 cvnp1601-lab systemd[1]: apport-autoreport.path - Process error reports when automatic reporting is enabled (file watch) was skipped because of an unmet condition check (ConditionPathExists=/var/lib/apport/autoreport).
+2026-12-13T11:56:25.764812+00:00 cvnp1601-lab systemd[1]: apport-autoreport.timer - Process error reports when automatic reporting is enabled (timer based) was skipped because of an unmet condition check (ConditionPathExists=/var/lib/apport/autoreport).
+2026-12-13T11:56:33.645285+00:00 cvnp1601-lab multipathd[516]: uevent trigger error
+2026-12-13T11:56:43.650768+00:00 cvnp1601-lab multipathd[516]: uevent trigger error
+2026-12-13T11:56:53.654596+00:00 cvnp1601-lab multipathd[516]: uevent trigger error
+2026-12-13T12:08:46.263224+00:00 cvnp1601-lab multipathd[2134]: uevent trigger error
+2026-12-13T12:08:56.264970+00:00 cvnp1601-lab multipathd[2134]: uevent trigger error
+2026-12-13T12:09:06.267338+00:00 cvnp1601-lab multipathd[2134]: uevent trigger error
+2026-12-11T08:50:08.316300+00:00 cvnp1601-lab snapd[1054]: autorepair.go:177: WARNING: the system booted with an old initrd without unlocked status reporting
+2026-12-13T11:56:28.276325+00:00 cvnp1601-lab snapd[856]: autorepair.go:177: WARNING: the system booted with an old initrd without unlocked status reporting
+2026-12-13T12:08:35.520318+00:00 cvnp1601-lab apt.systemd.daily[1924]: /usr/bin/unattended-upgrade:567: DeprecationWarning: This process (pid=1924) is multi-threaded, use of fork() may lead to deadlocks in the child.

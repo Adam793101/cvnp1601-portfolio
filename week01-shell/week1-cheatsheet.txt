@@ -1,0 +1,67 @@
+Week 1 - linux CLI cheat sheet
+
+1. pwd
+Description: shows what directory I am in
+Flags: -P shows the physical path
+Example: pwd
+Risk: always check my location before running commands
+
+2. ls
+Description: shows files and folders
+Flags: -l shows details, -h makes sizes easier to read
+Example: ls -lh /var/log
+Risk: file listings can show sensitive information
+
+3. cd
+Description: lets me move between directories
+Options: ~ goes home, - goes back, .. moves up
+Example: cd /etc
+Risk: I could end up in the wrong directory
+
+4. find
+Description: helps me find files and folders
+Options: -name searches by name
+Example: find /etc -name "*.conf"
+Risk: some folders require permission to access
+
+5. grep
+Description: searches for matching text in a file
+Flags: -i ignores capitalization
+Example: grep -i "error" /var/log/syslog
+Risk: logs may contain sensitive information
+
+6. head
+Description: shows the first few lines
+Flags: -n sets how many lines to show
+Example: head -20 /var/log/syslog
+Risk: I might miss information further down
+
+7. wc
+Description: counts lines, words, or bytes
+Flags: -l counts lines
+Example: wc -l /var/log/syslog
+Risk: make sure I know what I am counting
+
+8. Pipe (|)
+Description: passes output from one command to another
+Flags: none
+Example: grep -i "error" /var/log/syslog | wc -l
+Risk: I need to understand what each command does
+
+9. Redirection (>)
+Description: saves output to a file
+Flags: none
+Example: grep -i "error" /var/log/syslog > errors.txt
+Risk: it can erase previous contents of a file
+
+10. Append (>>)
+Description: adds new information to a file
+Flags: none
+Example: grep -i "warning" /var/log/syslog >> errors.txt
+Risk: running it again can add duplicate information
+
+11. Stderr suppression (2>/dev/null)
+Description: hides error messages
+Flags: none
+Example: find /etc -name "*.conf" 2>/dev/null
+Risk: it can hide important error messages
