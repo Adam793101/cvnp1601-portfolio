@@ -1,0 +1,24 @@
+-rw-r-----  1 root shadow      1153 Dec 18 07:16 /etc/shadow
+-rwsr-xr-x  1 root root       64152 May 30  2024 /usr/bin/passwd
+
+/project:
+total 8
+drwxr-xr-x  2 root developers 4096 Dec 18 07:17 .
+drwxr-xr-x 24 root root       4096 Dec 18 07:17 ..
+
+/tmp:
+total 52
+drwxrwxrwt 13 root root 4096 Dec 18 07:17 .
+drwxr-xr-x 24 root root 4096 Dec 18 07:17 ..
+drwxrwxrwt  2 root root 4096 Dec 18 07:14 .font-unix
+drwxrwxrwt  2 root root 4096 Dec 18 07:14 .ICE-unix
+drwx------  2 root root 4096 Dec 18 07:14 snap-private-tmp
+drwx------  3 root root 4096 Dec 18 07:14 systemd-private-f6e0d67adf6f4cf1937756cb61d98ae9-ModemManager.service-RC2jFv
+drwx------  3 root root 4096 Dec 18 07:14 systemd-private-f6e0d67adf6f4cf1937756cb61d98ae9-polkit.service-qhcgEz
+drwx------  3 root root 4096 Dec 18 07:14 systemd-private-f6e0d67adf6f4cf1937756cb61d98ae9-systemd-logind.service-FmRy2B
+drwx------  3 root root 4096 Dec 18 07:14 systemd-private-f6e0d67adf6f4cf1937756cb61d98ae9-systemd-resolved.service-A0DgpN
+drwx------  3 root root 4096 Dec 18 07:14 systemd-private-f6e0d67adf6f4cf1937756cb61d98ae9-systemd-timesyncd.service-3GxVYY
+drwx------  2 root root 4096 Dec 18 07:14 vmware-root_751-4290559920
+drwxrwxrwt  2 root root 4096 Dec 18 07:14 .X11-unix
+drwxrwxrwt  2 root root 4096 Dec 18 07:14 .XIM-unix
+0002
