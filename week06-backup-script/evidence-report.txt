@@ -1,0 +1,29 @@
+=== CVNP1601-W06 Evidence Report ===
+Generated : 2026-12-20 13:49:07
+Host      : cvnp1601-lab
+Week      : 06
+Folder    : /home/adam793m21/cvnp1601-portfolio/week06-backup-script
+
+[BACKUP_ETC.SH SYNTAX — bash -n]
+  Syntax OK
+
+[BACKUP_ETC.SH PERMISSIONS — ls -la]
+  -rwxrwxr-x 1 adam793m21 adam793m21 944 Dec 20 13:32 /home/adam793m21/cvnp1601-portfolio/week06-backup-script/backup_etc.sh
+
+[GIT LOG — ~/scripts]
+  7bafa81 Add verification output for archive path
+  b6f8fa1 Create backup script with logging
+  Commit count: 2
+
+[REQUIRED FILES]
+  README.md : FOUND (1056 bytes)
+  backup_etc.sh : FOUND (944 bytes)
+  week1-cheatsheet.txt : FOUND (5284 bytes)
+  tech-lead-note.md : FOUND (680 bytes)
+  troubleshooting-narrative.md : FOUND (645 bytes)
+  week6-diagnosis.md : FOUND (1057 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week06-backup-script/.
