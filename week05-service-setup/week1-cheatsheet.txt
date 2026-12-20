@@ -1,0 +1,136 @@
+Week 1 - linux CLI cheat sheet
+
+1. pwd
+Description: shows what directory I am in
+Flags: -P shows the physical path
+Example: pwd
+Risk: always check my location before running commands
+
+2. ls
+Description: shows files and folders
+Flags: -l shows details, -h makes sizes easier to read
+Example: ls -lh /var/log
+Risk: file listings can show sensitive information
+
+3. cd
+Description: lets me move between directories
+Options: ~ goes home, - goes back, .. moves up
+Example: cd /etc
+Risk: I could end up in the wrong directory
+
+4. find
+Description: helps me find files and folders
+Options: -name searches by name
+Example: find /etc -name "*.conf"
+Risk: some folders require permission to access
+
+5. grep
+Description: searches for matching text in a file
+Flags: -i ignores capitalization
+Example: grep -i "error" /var/log/syslog
+Risk: logs may contain sensitive information
+
+6. head
+Description: shows the first few lines
+Flags: -n sets how many lines to show
+Example: head -20 /var/log/syslog
+Risk: I might miss information further down
+
+7. wc
+Description: counts lines, words, or bytes
+Flags: -l counts lines
+Example: wc -l /var/log/syslog
+Risk: make sure I know what I am counting
+
+8. Pipe (|)
+Description: passes output from one command to another
+Flags: none
+Example: grep -i "error" /var/log/syslog | wc -l
+Risk: I need to understand what each command does
+
+9. Redirection (>)
+Description: saves output to a file
+Flags: none
+Example: grep -i "error" /var/log/syslog > errors.txt
+Risk: it can erase previous contents of a file
+
+10. Append (>>)
+Description: adds new information to a file
+Flags: none
+Example: grep -i "warning" /var/log/syslog >> errors.txt
+Risk: running it again can add duplicate information
+
+11. Stderr suppression (2>/dev/null)
+Description: hides error messages
+Flags: none
+Example: find /etc -name "*.conf" 2>/dev/null
+Risk: it can hide important error messages
+
+Week 2 - Linux CLI cheat sheet
+
+12. vim modes
+Description: lets me edit text files using different modes
+Options: i enters insert mode, Esc returns to normal mode, : enters command-line mode
+Example: vim ~/server-note.txt
+Risk: typing in the wrong mode can cause unwanted changes
+
+13. vim commands
+Description: lets me save, exit, delete lines, and undo changes
+Options: :w saves, :wq saves and exits, :q! exits without saving, dd deletes a line, u undoes a change
+Example: :wq
+Risk: :q! discards unsaved changes
+
+14. nano
+Description: lets me quickly edit text files
+Options: Ctrl+O saves, Ctrl+X exits
+Example: nano ~/quick-edit.txt
+Risk: always verify that changes were saved
+
+15. grep -r
+Description: searches through files and subdirectories
+Flags: -r searches recursively
+Example: grep -r "PermitRootLogin" /etc/ssh/
+Risk: search results may contain sensitive information
+
+16. grep -v
+Description: displays lines that do not match a pattern
+Flags: -v reverses the match
+Example: grep -v "^#" /etc/ssh/sshd_config
+Risk: it can hide important information if the wrong pattern is used
+
+17. grep -E
+Description: lets me search using extended patterns
+Flags: -E enables extended regular expressions, -i ignores capitalization
+Example: grep -iE "error|warning" /var/log/syslog
+Risk: incorrect patterns can miss important log entries
+
+18. awk
+Description: extracts specific fields from text
+Flags: -F sets the field separator
+Example: awk -F: '{print $1, $7}' /etc/passwd
+Risk: incorrect field numbers can produce inaccurate reports
+
+=== Week 5 - Managing Software and Services ===
+
+apt update - Refreshes package lists before installing software.
+apt install -y - Installs a package and automatically answers yes.
+apt remove - Removes a package but keeps configuration files.
+apt purge - Removes a package and its package configuration files.
+apt autoremove - Removes unused dependencies.
+dpkg -l - Checks package status. ii means installed and rc means removed with configuration files remaining.
+
+systemctl start - Starts a service.
+systemctl stop - Stops a service.
+systemctl status - Displays service information.
+systemctl enable - Configures a service to start at boot.
+systemctl disable - Disables automatic startup at boot.
+systemctl enable --now - Enables and starts a service immediately.
+systemctl is-active - Checks whether a service is running.
+systemctl is-enabled - Checks whether a service is enabled at boot.
+systemctl is-active --quiet - Returns exit code 0 if active and a nonzero code otherwise.
+
+$? - Displays the exit code of the previous command.
+#!/bin/bash - Specifies Bash as the script interpreter and goes on the first line.
+
+Security/Risk Note:
+Always verify that a service is active and enabled to avoid unnoticed service failures.

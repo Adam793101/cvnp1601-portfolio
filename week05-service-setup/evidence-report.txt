@@ -1,0 +1,33 @@
+=== CVNP1601-W05 Evidence Report ===
+Generated : 2026-12-20 11:59:22
+Host      : cvnp1601-lab
+Week      : 05
+Folder    : /home/adam793m21/cvnp1601-portfolio/week05-service-setup
+
+[NGINX PACKAGE STATE — dpkg -l nginx]
+  Desired=Unknown/Install/Remove/Purge/Hold
+  | Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+  |/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+  ||/ Name           Version            Architecture Description
+  +++-==============-==================-============-==========================================
+  ii  nginx          1.24.0-2ubuntu7.23 amd64        small, powerful, scalable web/proxy server
+
+[NGINX SERVICE STATE]
+  is-active  : active
+  is-enabled : enabled
+
+[SERVER-SETUP.SH — ls -la]
+  -rwxrwxr-x 1 adam793m21 adam793m21 790 Dec 20 11:55 /home/adam793m21/cvnp1601-portfolio/week05-service-setup/server-setup.sh
+
+[REQUIRED FILES]
+  README.md : FOUND (813 bytes)
+  server-setup.sh : FOUND (790 bytes)
+  week1-cheatsheet.txt : FOUND (4642 bytes)
+  tech-lead-note.md : FOUND (700 bytes)
+  troubleshooting-narrative.md : FOUND (689 bytes)
+  week5-diagnosis.md : FOUND (753 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week05-service-setup/.
