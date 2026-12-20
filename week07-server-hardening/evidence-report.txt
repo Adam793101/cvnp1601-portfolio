@@ -1,0 +1,37 @@
+=== CVNP1601-W07 Evidence Report ===
+Generated : 2026-12-20 16:04:54
+Host      : cvnp1601-lab
+Week      : 07
+Folder    : /home/adam793m21/cvnp1601-portfolio/week07-server-hardening
+
+[EFFECTIVE SSHD CONFIG — sudo sshd -T]
+  pubkeyauthentication yes
+  passwordauthentication no
+
+[UFW STATUS — sudo ufw status verbose]
+  Status: active
+  Logging: on (low)
+  Default: deny (incoming), allow (outgoing), disabled (routed)
+  New profiles: skip
+  
+  To                         Action      From
+  --                         ------      ----
+  22/tcp                     ALLOW IN    Anywhere                  
+  22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+[SENSITIVE FILE PERMISSIONS — ls -la]
+  drwx------ 2 adam793m21 adam793m21 4096 Dec 13 12:44 /home/adam793m21/.ssh
+  -rw------- 1 adam793m21 adam793m21 97 Dec 20 14:29 /home/adam793m21/.ssh/authorized_keys
+  -rwx------ 1 adam793m21 adam793m21 0 Dec 20 14:48 /home/adam793m21/scripts/harden.sh
+
+[REQUIRED FILES]
+  README.md : FOUND (570 bytes)
+  week1-cheatsheet.txt : FOUND (6173 bytes)
+  tech-lead-note.md : FOUND (648 bytes)
+  troubleshooting-narrative.md : FOUND (469 bytes)
+  week7-diagnosis.md : FOUND (990 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing — never commit private key contents.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week07-server-hardening/.
