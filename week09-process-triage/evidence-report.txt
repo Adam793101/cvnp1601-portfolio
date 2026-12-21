@@ -1,0 +1,59 @@
+=== CVNP1601-W09 Evidence Report ===
+Generated : 2026-12-21 01:28:38
+Host      : cvnp1601-lab
+Week      : 09
+Folder    : /home/adam793m21/cvnp1601-portfolio/week09-process-triage
+
+[PROCESS SNAPSHOT — ps aux --sort=-%cpu (top 10)]
+  USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+  adam793+    2220  0.1  0.3  14964  7084 ?        S    01:14   0:01 sshd: adam793m21@pts/0
+  root         820  0.1  0.4 315860  9648 ?        Ssl  00:09   0:08 /usr/bin/vmtoolsd
+  root        2070  0.0  0.0      0     0 ?        I    01:08   0:01 [kworker/0:2-events]
+  root        2075  0.0  2.2 481288 44952 ?        Ssl  01:08   0:00 /usr/libexec/fwupd/fwupd
+  root           1  0.0  0.6  22100 13288 ?        Ss   00:09   0:02 /sbin/init
+  root        1792  0.0  0.0      0     0 ?        I    00:48   0:01 [kworker/1:1-cgroup_free]
+  root        2114  0.0  0.0      0     0 ?        I    01:12   0:00 [kworker/1:2-mpt_poll_0]
+  root        2082  0.0  0.4 314092  9328 ?        Ssl  01:08   0:00 /usr/libexec/upowerd
+  root         519  0.0  1.4 354632 27564 ?        SLsl 00:09   0:00 /sbin/multipathd -d -s
+
+[NGINX SERVICE STATE]
+  is-active : active
+  is-enabled: enabled
+
+[RECENT JOURNAL — journalctl -u nginx -n 20 --no-pager]
+  Dec 20 10:37:29 cvnp1601-lab systemd[1]: nginx.service: Deactivated successfully.
+  Dec 20 10:37:29 cvnp1601-lab systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+  Dec 20 10:39:50 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+  Dec 20 10:39:50 cvnp1601-lab systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+  Dec 20 16:08:16 cvnp1601-lab systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+  Dec 20 16:08:18 cvnp1601-lab systemd[1]: nginx.service: Deactivated successfully.
+  Dec 20 16:08:18 cvnp1601-lab systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+  -- Boot 6e4c5dc088cc477ebbde7519469946ec --
+  Dec 21 00:09:11 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+  Dec 21 00:09:11 cvnp1601-lab systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+  Dec 21 01:12:01 cvnp1601-lab systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...
+  Dec 21 01:12:01 cvnp1601-lab systemd[1]: nginx.service: Deactivated successfully.
+  Dec 21 01:12:01 cvnp1601-lab systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.
+  Dec 21 01:12:01 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+  Dec 21 01:12:01 cvnp1601-lab nginx[2113]: 2026/12/21 01:12:01 [emerg] 2113#2113: invalid number of arguments in "sendfile" directive in /etc/nginx/nginx.conf:19
+  Dec 21 01:12:01 cvnp1601-lab nginx[2113]: nginx: configuration file /etc/nginx/nginx.conf test failed
+  Dec 21 01:12:01 cvnp1601-lab systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE
+  Dec 21 01:12:01 cvnp1601-lab systemd[1]: nginx.service: Failed with result 'exit-code'.
+  Dec 21 01:12:01 cvnp1601-lab systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.
+  Dec 21 01:19:31 cvnp1601-lab systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+  Dec 21 01:19:31 cvnp1601-lab systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+
+[REQUIRED FILES]
+  README.md : FOUND (387 bytes)
+  week1-cheatsheet.txt : FOUND (8310 bytes)
+  tech-lead-note.md : FOUND (664 bytes)
+  troubleshooting-narrative.md : FOUND (556 bytes)
+  incident-worklog.md : FOUND (809 bytes)
+  week9-diagnosis.md : FOUND (875 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week09-process-triage/.
+Remember to also commit your timestamped journalctl capture file from Task 4 — it is not
+checked above because its filename includes a timestamp, but it is still required.
