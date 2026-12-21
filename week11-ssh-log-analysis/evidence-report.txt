@@ -1,0 +1,33 @@
+=== CVNP1601-W11 Evidence Report ===
+Generated : 2026-12-21 02:57:58
+Host      : cvnp1601-lab
+Week      : 11
+Folder    : /home/adam793m21/cvnp1601-portfolio/week11-ssh-log-analysis
+
+[LOG SOURCE — auth.log presence]
+  /var/log/auth.log present (67354 bytes)
+
+[SSH JOURNAL UNIT — journalctl -u ssh/sshd]
+  unit 'ssh' returned entries:
+    Dec 21 02:54:57 cvnp1601-lab sshd[3818]: Accepted publickey for adam793m21 from 192.168.179.2 port 56875 ssh2: ED25519 REDACTED
+    Dec 21 02:54:57 cvnp1601-lab sshd[3818]: pam_unix(sshd:session): session opened for user adam793m21(uid=1000) by adam793m21(uid=0)
+    Dec 21 02:56:54 cvnp1601-lab sshd[3884]: Accepted publickey for adam793m21 from 192.168.179.2 port 64101 ssh2: ED25519 REDACTED
+    Dec 21 02:56:54 cvnp1601-lab sshd[3884]: pam_unix(sshd:session): session opened for user adam793m21(uid=1000) by adam793m21(uid=0)
+    Dec 21 02:56:55 cvnp1601-lab sshd[3884]: pam_unix(sshd:session): session closed for user adam793m21
+
+[FAILED PASSWORD COUNT — live sanity check]
+  grep -c "Failed password" /var/log/auth.log => 2
+
+[REQUIRED FILES]
+  README.md : FOUND (308 bytes)
+  week1-cheatsheet.txt : FOUND (12662 bytes)
+  attack-summary.md : FOUND (310 bytes)
+  tech-lead-note.md : FOUND (1416 bytes)
+  troubleshooting-narrative.md : FOUND (334 bytes)
+  week11-diagnosis.md : FOUND (691 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week11-ssh-log-analysis/.
+Screenshots of pipeline evidence are not checked above (binary/non-deterministic filenames) but are still required per the Submission Checklist.
