@@ -1,0 +1,63 @@
+=== CVNP1601-W08 Evidence Report ===
+Generated : 2026-12-21 00:52:48
+Host      : cvnp1601-lab
+Week      : 08
+Folder    : /home/adam793m21/cvnp1601-portfolio/week08-cron-automation
+
+[CRONTAB ENTRIES — crontab -l]
+  # Edit this file to introduce tasks to be run by cron.
+  # 
+  # Each task to run has to be defined through a single line
+  # indicating with different fields when the task will be run
+  # and what command to run for the task
+  # 
+  # To define the time you can provide concrete values for
+  # minute (m), hour (h), day of month (dom), month (mon),
+  # and day of week (dow) or use '*' in these fields (for 'any').
+  # 
+  # Notice that tasks will be started based on the cron's system
+  # daemon's notion of time and timezones.
+  # 
+  # Output of the crontab jobs (including errors) is sent through
+  # email to the user the crontab file belongs to (unless redirected).
+  # 
+  # For example, you can run a backup of all your user accounts
+  # at 5 a.m every week with:
+  # 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+  # 
+  # For more information see the manual pages of crontab(5) and cron(8)
+  # 
+  # Weekly disk report every Sunday at 6 AM
+  0 6 * * 0 /home/adam793m21/scripts/disk_report.sh >> /home/adam793m21/logs/disk_report_cron.log 2>&1
+
+[DISK REPORT SCRIPT — ls -la ~/scripts/disk_report.sh]
+  -rwx------ 1 adam793m21 adam793m21 680 Dec 21 00:37 /home/adam793m21/scripts/disk_report.sh
+
+[RECENT CRON LOG ACTIVITY]
+  --- tail -5 /home/adam793m21/logs/disk_report.log ---
+    /dev/mapper/ubuntu--vg-ubuntu--lv   12G  4.8G  5.9G  45% /
+    tmpfs                              960M     0  960M   0% /dev/shm
+    tmpfs                              5.0M     0  5.0M   0% /run/lock
+    /dev/sda2                          2.0G  104M  1.7G   6% /boot
+    tmpfs                              192M   12K  192M   1% /run/user/1000
+  --- tail -5 /home/adam793m21/logs/disk_report_cron.log ---
+  --- grep CRON /var/log/syslog | tail -5 ---
+    2026-12-21T00:25:01.156944+00:00 cvnp1601-lab CRON[1717]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+    2026-12-21T00:26:01.172344+00:00 cvnp1601-lab CRON[1723]: (adam793m21) CMD (/home/adam793m21/scripts/disk_report.sh >> /home/adam793m21/logs/disk_report_cron.log 2>&1)
+    2026-12-21T00:28:01.199154+00:00 cvnp1601-lab CRON[1734]: (adam793m21) CMD (/home/adam793m21/scripts/disk_report.sh >> /home/adam793m21/logs/disk_report_cron.log 2>&1)
+    2026-12-21T00:35:01.234330+00:00 cvnp1601-lab CRON[1763]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+    2026-12-21T00:45:01.253303+00:00 cvnp1601-lab CRON[1786]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+
+[REQUIRED FILES]
+  README.md : FOUND (668 bytes)
+  week1-cheatsheet.txt : FOUND (7016 bytes)
+  disk_report.sh : FOUND (680 bytes)
+  cron-troubleshooting-note.md : FOUND (726 bytes)
+  tech-lead-note.md : FOUND (711 bytes)
+  troubleshooting-narrative.md : FOUND (463 bytes)
+  week8-diagnosis.md : FOUND (535 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week08-cron-automation/.
