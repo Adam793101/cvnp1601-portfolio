@@ -1,0 +1,310 @@
+Week 1 - linux CLI cheat sheet
+
+1. pwd
+Description: shows what directory I am in
+Flags: -P shows the physical path
+Example: pwd
+Risk: always check my location before running commands
+
+2. ls
+Description: shows files and folders
+Flags: -l shows details, -h makes sizes easier to read
+Example: ls -lh /var/log
+Risk: file listings can show sensitive information
+
+3. cd
+Description: lets me move between directories
+Options: ~ goes home, - goes back, .. moves up
+Example: cd /etc
+Risk: I could end up in the wrong directory
+
+4. find
+Description: helps me find files and folders
+Options: -name searches by name
+Example: find /etc -name "*.conf"
+Risk: some folders require permission to access
+
+5. grep
+Description: searches for matching text in a file
+Flags: -i ignores capitalization
+Example: grep -i "error" /var/log/syslog
+Risk: logs may contain sensitive information
+
+6. head
+Description: shows the first few lines
+Flags: -n sets how many lines to show
+Example: head -20 /var/log/syslog
+Risk: I might miss information further down
+
+7. wc
+Description: counts lines, words, or bytes
+Flags: -l counts lines
+Example: wc -l /var/log/syslog
+Risk: make sure I know what I am counting
+
+8. Pipe (|)
+Description: passes output from one command to another
+Flags: none
+Example: grep -i "error" /var/log/syslog | wc -l
+Risk: I need to understand what each command does
+
+9. Redirection (>)
+Description: saves output to a file
+Flags: none
+Example: grep -i "error" /var/log/syslog > errors.txt
+Risk: it can erase previous contents of a file
+
+10. Append (>>)
+Description: adds new information to a file
+Flags: none
+Example: grep -i "warning" /var/log/syslog >> errors.txt
+Risk: running it again can add duplicate information
+
+11. Stderr suppression (2>/dev/null)
+Description: hides error messages
+Flags: none
+Example: find /etc -name "*.conf" 2>/dev/null
+Risk: it can hide important error messages
+
+Week 2 - Linux CLI cheat sheet
+
+12. vim modes
+Description: lets me edit text files using different modes
+Options: i enters insert mode, Esc returns to normal mode, : enters command-line mode
+Example: vim ~/server-note.txt
+Risk: typing in the wrong mode can cause unwanted changes
+
+13. vim commands
+Description: lets me save, exit, delete lines, and undo changes
+Options: :w saves, :wq saves and exits, :q! exits without saving, dd deletes a line, u undoes a change
+Example: :wq
+Risk: :q! discards unsaved changes
+
+14. nano
+Description: lets me quickly edit text files
+Options: Ctrl+O saves, Ctrl+X exits
+Example: nano ~/quick-edit.txt
+Risk: always verify that changes were saved
+
+15. grep -r
+Description: searches through files and subdirectories
+Flags: -r searches recursively
+Example: grep -r "PermitRootLogin" /etc/ssh/
+Risk: search results may contain sensitive information
+
+16. grep -v
+Description: displays lines that do not match a pattern
+Flags: -v reverses the match
+Example: grep -v "^#" /etc/ssh/sshd_config
+Risk: it can hide important information if the wrong pattern is used
+
+17. grep -E
+Description: lets me search using extended patterns
+Flags: -E enables extended regular expressions, -i ignores capitalization
+Example: grep -iE "error|warning" /var/log/syslog
+Risk: incorrect patterns can miss important log entries
+
+18. awk
+Description: extracts specific fields from text
+Flags: -F sets the field separator
+Example: awk -F: '{print $1, $7}' /etc/passwd
+Risk: incorrect field numbers can produce inaccurate reports
+
+=== Week 5 - Managing Software and Services ===
+
+apt update - Refreshes package lists before installing software.
+apt install -y - Installs a package and automatically answers yes.
+apt remove - Removes a package but keeps configuration files.
+apt purge - Removes a package and its package configuration files.
+apt autoremove - Removes unused dependencies.
+dpkg -l - Checks package status. ii means installed and rc means removed with configuration files remaining.
+
+systemctl start - Starts a service.
+systemctl stop - Stops a service.
+systemctl status - Displays service information.
+systemctl enable - Configures a service to start at boot.
+systemctl disable - Disables automatic startup at boot.
+systemctl enable --now - Enables and starts a service immediately.
+systemctl is-active - Checks whether a service is running.
+systemctl is-enabled - Checks whether a service is enabled at boot.
+systemctl is-active --quiet - Returns exit code 0 if active and a nonzero code otherwise.
+
+$? - Displays the exit code of the previous command.
+#!/bin/bash - Specifies Bash as the script interpreter and goes on the first line.
+
+Security/Risk Note:
+Always verify that a service is active and enabled to avoid unnoticed service failures.
+
+=== Week 6 - Bash Scripting and Git ===
+
+NAME="value" - Assign a variable without spaces around =.
+"$NAME" - Quote variables to prevent word splitting.
+$(command) - Store command output in a variable.
+log() { commands; } - Define a function.
+tee -a - Display output and append it to a file.
+exit 0 - Indicate success.
+exit 1 - Indicate failure.
+if ...; then ...; else ...; fi - Conditional statement.
+git init - Create a local Git repository.
+git add - Stage files for a commit.
+git commit - Save staged changes.
+git log --oneline - Display commit history.
+
+Security Note: Logs and Git history help track failures
+and changes for auditing.
+
+
+Week 7 - SSH Hardening and Firewall
+
+ssh-keygen -t ed25519 - Generates an SSH key pair.
+ssh-copy-id - Copies a public key to a server.
+sudo sshd -T - Displays effective SSH configuration.
+sudo systemctl reload ssh - Reloads SSH configuration.
+sudo ufw default deny incoming - Denies incoming traffic by default.
+sudo ufw default allow outgoing - Allows outgoing traffic by default.
+sudo ufw allow ssh - Allows incoming SSH connections.
+sudo ufw enable - Enables the firewall.
+sudo ufw status verbose - Displays firewall status and rules.
+chmod 700 - Gives only the owner read, write, and execute permissions.
+chmod 600 - Gives only the owner read and write permissions.
+find ~ -perm -o+w -ls - Finds world-writable files and directories.
+
+Security note: Test SSH key login before disabling password authentication and allow SSH before enabling the firewall to avoid locking yourself out.
+
+
+Week 8 - Cron Automation
+
+
+Cron syntax: minute hour day-of-month month day-of-week
+*/2 * * * * - Runs every two minutes.
+0 6 * * 0 - Runs every Sunday at 6 AM.
+
+crontab -e - Edit scheduled jobs.
+crontab -l - List scheduled jobs.
+crontab -r - Removes all scheduled jobs without confirmation.
+
+Absolute paths - Help cron locate scripts and log files.
+>> - Append output without overwriting previous entries.
+2>&1 - Redirect standard error to standard output.
+tail - Display the last lines of a file.
+
+grep CRON /var/log/syslog | tail -20
+- Check whether cron attempted to run a job.
+
+sudo journalctl -u cron.service | tail -20
+- Check cron activity if syslog is unavailable.
+
+Automation evidence note:
+Crontab confirms the schedule, syslog confirms cron
+attempted the job, and timestamped script logs confirm
+the expected output was produced.
+
+Week 9 - Process Triage and Service Recovery
+
+ps aux - Displays running processes.
+USER - Process owner.
+PID - Process ID.
+%CPU - CPU usage.
+%MEM - Memory usage.
+VSZ - Virtual memory size.
+RSS - Physical memory usage.
+TTY - Associated terminal.
+STAT - Process state.
+START - Process start time.
+TIME - Total CPU time used.
+COMMAND - Command that started the process.
+
+--sort=-%cpu - Sorts processes by highest CPU usage first.
+pgrep -la - Finds matching processes and displays their PID and command.
+top - Displays live process and resource usage.
+
+kill PID - Sends SIGTERM for graceful termination.
+kill -9 PID - Sends SIGKILL for forced termination without cleanup.
+
+systemctl status - Displays service status and recent log messages.
+systemctl is-active - Checks whether a service is running.
+systemctl is-enabled - Checks whether a service starts at boot.
+
+journalctl - Displays system journal logs.
+-u - Filters logs by service unit.
+-n - Limits the number of recent log entries.
+--no-pager - Displays output without opening a pager.
+--since - Filters logs by a specified starting time.
+-p err - Shows error-priority messages and more severe messages.
+
+Security note: Check the process owner and command before
+termination. Always capture failure logs before restarting
+a failed service.
+
+
+Week 10 - Network Connectivity Diagnosis
+
+ip addr - Shows network interfaces and IP addresses.
+ip route - Displays the routing table and default gateway.
+sudo ip route add default via GATEWAY_IP - Adds a temporary default route.
+ss -tlnp - Shows listening TCP ports and process information.
+ping -c 4 8.8.8.8 - Tests external IP connectivity.
+ping -c 4 google.com - Tests DNS resolution and connectivity.
+ssh -v - Displays detailed SSH troubleshooting information.
+
+Pre-change network capture:
+{ ip addr; echo "---"; ip route; echo "---"; ss -tlnp; } > ~/reports/network_$(date +%Y%m%d_%H%M%S).txt
+
+Post-fix network capture:
+{ ip addr; echo "---"; ip route; echo "---"; ss -tlnp; } > ~/reports/network_postfix_$(date +%Y%m%d_%H%M%S).txt
+
+Note: Routes added using ip route add do not survive a reboot. Netplan is used for persistent network configuration.
+Week 10 - Network Connectivity Diagnosis
+
+ip addr - Shows network interfaces and IP addresses.
+ip route - Displays the routing table and default gateway.
+sudo ip route add default via GATEWAY_IP - Adds a temporary default route.
+ss -tlnp - Shows listening TCP ports and process information.
+ping -c 4 8.8.8.8 - Tests external IP connectivity.
+ping -c 4 google.com - Tests DNS resolution and connectivity.
+ssh -v - Displays detailed SSH troubleshooting information.
+
+Pre-change network capture:
+{ ip addr; echo "---"; ip route; echo "---"; ss -tlnp; } > ~/reports/network_$(date +%Y%m%d_%H%M%S).txt
+
+Post-fix network capture:
+{ ip addr; echo "---"; ip route; echo "---"; ss -tlnp; } > ~/reports/network_postfix_$(date +%Y%m%d_%H%M%S).txt
+
+Note: Routes added using ip route add do not survive a reboot. Netplan is used for persistent network configuration.
+Week 10 - Network Connectivity Diagnosis
+
+ip addr - Shows network interfaces and IP addresses.
+ip route - Displays the routing table and default gateway.
+sudo ip route add default via GATEWAY_IP - Adds a temporary default route.
+ss -tlnp - Shows listening TCP ports and process information.
+ping -c 4 8.8.8.8 - Tests external IP connectivity.
+ping -c 4 google.com - Tests DNS resolution and connectivity.
+ssh -v - Displays detailed SSH troubleshooting information.
+
+Pre-change network capture:
+{ ip addr; echo "---"; ip route; echo "---"; ss -tlnp; } > ~/reports/network_$(date +%Y%m%d_%H%M%S).txt
+
+Post-fix network capture:
+{ ip addr; echo "---"; ip route; echo "---"; ss -tlnp; } > ~/reports/network_postfix_$(date +%Y%m%d_%H%M%S).txt
+
+Note: Routes added using ip route add do not survive a reboot. Netplan is used for persistent network configuration.
+
+
+Week 10 - Network Connectivity Diagnosis
+
+
+ip addr - Shows network interfaces and IP addresses.
+ip route - Displays the routing table and default gateway.
+sudo ip route add default via GATEWAY_IP - Adds a temporary default route.
+ss -tlnp - Shows listening TCP ports and process information.
+ping -c 4 8.8.8.8 - Tests external IP connectivity.
+ping -c 4 google.com - Tests DNS resolution and connectivity.
+ssh -v - Displays detailed SSH troubleshooting information.
+
+Pre-change network capture:
+{ ip addr; echo "---"; ip route; echo "---"; ss -tlnp; } > ~/reports/network_$(date +%Y%m%d_%H%M%S).txt
+
+Post-fix network capture:
+{ ip addr; echo "---"; ip route; echo "---"; ss -tlnp; } > ~/reports/network_postfix_$(date +%Y%m%d_%H%M%S).txt
+
+Note: Routes added using ip route add do not survive a reboot. Netplan is used for persistent network configuration.
