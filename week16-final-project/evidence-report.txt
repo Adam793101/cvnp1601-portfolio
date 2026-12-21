@@ -1,0 +1,35 @@
+=== CVNP1601-W16 Evidence Report (FINAL PROJECT) ===
+Generated : 2026-12-21 11:48:44
+Host      : cvnp1601-lab
+Week      : 16
+Folder    : /home/adam793m21/cvnp1601-portfolio/week16-final-project
+
+[ANSIBLE — availability and inventory scope]
+  version : ansible [core 2.16.3]
+  inventory.ini parsed successfully
+
+[CONTAINER RUNTIME — docker --version / docker ps -a]
+  version : Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+  CONTAINER ID   IMAGE               COMMAND                  CREATED          STATUS          PORTS                    NAMES
+  330f760e02fb   nginx:1.25-alpine   "/docker-entrypoint.…"   30 minutes ago   Up 30 minutes   127.0.0.1:8080->80/tcp   final-web
+
+[GIT HISTORY — git log --oneline]
+  18 commit(s) found
+
+[REQUIRED FILES]
+  README.md : FOUND (2111 bytes)
+  inventory.ini : FOUND (42 bytes)
+  site.yml : FOUND (787 bytes)
+  reports/final_first_run.txt : FOUND (783 bytes)
+  reports/final_second_run.txt : FOUND (773 bytes)
+  final-evidence-report.md : FOUND (2808 bytes)
+  tech-lead-note.md : FOUND (782 bytes)
+  troubleshooting-narrative.md : FOUND (362 bytes)
+  week16-diagnosis.md : FOUND (820 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week16-final-project/.
+Screenshots of Ansible/Docker verification evidence are not checked above (binary/non-deterministic
+filenames) but are still required per the Submission Checklist.

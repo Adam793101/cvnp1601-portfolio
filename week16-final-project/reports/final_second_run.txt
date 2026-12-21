@@ -1,0 +1,21 @@
+
+PLAY [Deploy Docker web service] ***********************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Install Docker] **********************************************************
+ok: [localhost]
+
+TASK [Start and enable Docker] *************************************************
+ok: [localhost]
+
+TASK [Create Docker volume] ****************************************************
+ok: [localhost]
+
+TASK [Deploy web container] ****************************************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
