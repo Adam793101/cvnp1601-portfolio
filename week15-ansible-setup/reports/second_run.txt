@@ -1,0 +1,24 @@
+
+PLAY [Configure web server] ****************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Install nginx] ***********************************************************
+ok: [localhost]
+
+TASK [Create reports directory] ************************************************
+ok: [localhost]
+
+TASK [Copy web page] ***********************************************************
+ok: [localhost]
+
+TASK [Set web page permissions] ************************************************
+ok: [localhost]
+
+TASK [Ensure nginx is running and enabled] *************************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

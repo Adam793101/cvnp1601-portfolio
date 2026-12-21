@@ -1,0 +1,36 @@
+---
+- name: Configure web server
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Create reports directory
+      file:
+        path: /opt/reports
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Copy web page
+      copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
+
+    - name: Set web page permissions
+      file:
+        path: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Ensure nginx is running and enabled
+      service:
+        name: nginx
+        state: started
+        enabled: true
