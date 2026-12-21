@@ -1,0 +1,31 @@
+=== CVNP1601-W13 Evidence Report ===
+Generated : 2026-12-21 09:38:08
+Host      : cvnp1601-lab
+Week      : 13
+Folder    : /home/adam793m21/cvnp1601-portfolio/week13-incident-triage
+
+[SERVICE STATE — systemctl is-active/is-enabled nginx]
+  is-active : active
+  is-enabled: enabled
+
+[DISK STATE — df -h /var]
+  Filesystem                         Size  Used Avail Use% Mounted on
+  /dev/mapper/ubuntu--vg-ubuntu--lv   12G  4.8G  5.9G  46% /
+
+[OWNERSHIP STATE — ls -ld /var/www/html]
+  drwxr-xr-x 2 www-data www-data 4096 Dec 20 09:30 /var/www/html
+
+[REQUIRED FILES]
+  README.md : FOUND (310 bytes)
+  week1-cheatsheet.txt : FOUND (15365 bytes)
+  post-incident-report.md : FOUND (1828 bytes)
+  tech-lead-note.md : FOUND (652 bytes)
+  troubleshooting-narrative.md : FOUND (412 bytes)
+  week13-diagnosis.md : FOUND (1094 bytes)
+
+[SECRET SCAN]
+  No obvious secret/token patterns detected. Still manually review every file before committing.
+
+Commit this file (evidence-report.txt) to your GitHub repo under week13-incident-triage/.
+Screenshots of triage evidence for all three symptoms are not checked above (binary/non-deterministic
+filenames) but are still required per the Submission Checklist.
